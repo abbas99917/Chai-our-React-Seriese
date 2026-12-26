@@ -1,9 +1,10 @@
+import { use } from "react"
 import { useCallback, useState,useEffect,useRef } from "react"
 
 
 const App = () => {
 
-  const [length, setLength] = useState(8)
+  const [length, setLength] = useState(0)
   const [numberAllowed,setNumberAllowed] = useState(false)
   const [charAllowed,setCharAllowed]= useState(false)
   const [password,setPassowrd] = useState()
@@ -20,7 +21,6 @@ const App = () => {
 
     for(let i  = 1; i<= length; i++){
       let char = Math.floor( Math.random()  * str.length + 1)
-
       pass += str.charAt(char)
     }
     setPassowrd(pass)
@@ -44,7 +44,7 @@ const App = () => {
 
 return (
   <>
-    <div className="min-h-screen  flex justify-center items-center p-4">
+    <div className="min-h-screen   flex justify-center items-center p-4">
 
       <div className="bg-indigo-950 w-full max-w-lg p-8 rounded-2xl shadow-2xl border border-indigo-800">
 
@@ -63,7 +63,7 @@ return (
           />
 
           <button
-            className="bg-blue-600 hover:bg-blue-700 active:scale-95 transition-all px-6 rounded-lg text-white font-semibold"
+            className="bg-blue-600 cursor-pointer hover:bg-blue-700 active:scale-95 transition-all px-6 rounded-lg text-white font-semibold"
             onClick={copyToClibboard}
           >
             Copy
@@ -75,7 +75,7 @@ return (
           <div className="flex items-center gap-4">
             <input
               type="range"
-              min={6}
+              min={0}
               max={100}
               value={length}
               onChange={(e) => setLength(e.target.value)}
